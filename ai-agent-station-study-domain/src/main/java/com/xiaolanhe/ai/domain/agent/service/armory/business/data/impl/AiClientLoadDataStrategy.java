@@ -2,7 +2,7 @@ package com.xiaolanhe.ai.domain.agent.service.armory.business.data.impl;
 
 import com.xiaolanhe.ai.domain.agent.adapter.repository.IAgentRepository;
 import com.xiaolanhe.ai.domain.agent.model.entity.ArmoryCommandEntity;
-import com.xiaolanhe.ai.domain.agent.model.valobj.AiAgentEnumVO;
+import com.xiaolanhe.ai.domain.agent.model.valobj.enums.AiAgentEnumVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientAdvisorVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientApiVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientModelVO;

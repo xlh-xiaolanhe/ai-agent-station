@@ -4,7 +4,8 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.xiaolanhe.ai.domain.agent.adapter.repository.IAgentRepository;
-import com.xiaolanhe.ai.domain.agent.model.valobj.AiAgentEnumVO;
+import com.xiaolanhe.ai.domain.agent.model.valobj.AiAgentClientFlowConfigVO;
+import com.xiaolanhe.ai.domain.agent.model.valobj.enums.AiAgentEnumVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientAdvisorVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientApiVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientModelVO;
@@ -22,6 +23,7 @@ import com.xiaolanhe.ai.infrastructure.dao.IAiClientModelDao;
 import com.xiaolanhe.ai.infrastructure.dao.IAiClientRagOrderDao;
 import com.xiaolanhe.ai.infrastructure.dao.IAiClientSystemPromptDao;
 import com.xiaolanhe.ai.infrastructure.dao.IAiClientToolMcpDao;
+import com.xiaolanhe.ai.infrastructure.dao.po.AiAgentFlowConfig;
 import com.xiaolanhe.ai.infrastructure.dao.po.AiClient;
 import com.xiaolanhe.ai.infrastructure.dao.po.AiClientAdvisor;
 import com.xiaolanhe.ai.infrastructure.dao.po.AiClientApi;
@@ -35,13 +37,14 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static com.xiaolanhe.ai.domain.agent.model.valobj.AiAgentEnumVO.AI_CLIENT;
+import static com.xiaolanhe.ai.domain.agent.model.valobj.enums.AiAgentEnumVO.AI_CLIENT;
 
 /**
  * @author xiaolanhe
@@ -517,5 +520,42 @@ public class AgentRepository implements IAgentRepository {
         }
 
         return result;
+    }
+
+    @Override
+    public Map<String, AiAgentClientFlowConfigVO> queryAiAgentClientFlowConfig(String aiAgentId) {
+        if (aiAgentId == null || aiAgentId.trim().isEmpty()) {
+            return Map.of();
+        }
+
+        try {
+            List<AiAgentFlowConfig> aiAgentFlowConfigs = aiAgentFlowConfigDao.queryByAgentId(aiAgentId);
+
+            if (aiAgentFlowConfigs == null || aiAgentFlowConfigs.isEmpty()) {
+                return Map.of();
+            }
+
+            // 转换为Map结构，key为clientId，value为AiAgentClientFlowConfigVO
+            Map<String, AiAgentClientFlowConfigVO> result = new HashMap<>();
+
+            for (AiAgentFlowConfig flowConfig : aiAgentFlowConfigs) {
+                AiAgentClientFlowConfigVO configVO = AiAgentClientFlowConfigVO.builder()
+                        .clientId(flowConfig.getClientId())
+                        .clientName(flowConfig.getClientName())
+                        .clientType(flowConfig.getClientType())
+                        .sequence(flowConfig.getSequence())
+                        .build();
+
+                result.put(flowConfig.getClientType(), configVO);
+            }
+
+            return result;
+        } catch (NumberFormatException e) {
+            log.error("Invalid aiAgentId format: {}", aiAgentId, e);
+            return Map.of();
+        } catch (Exception e) {
+            log.error("Query ai agent client flow config failed, aiAgentId: {}", aiAgentId, e);
+            return Map.of();
+        }
     }
 }

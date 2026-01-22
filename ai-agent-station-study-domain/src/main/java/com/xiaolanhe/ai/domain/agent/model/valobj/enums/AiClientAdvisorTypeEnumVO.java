@@ -1,5 +1,6 @@
-package com.xiaolanhe.ai.domain.agent.model.valobj;
+package com.xiaolanhe.ai.domain.agent.model.valobj.enums;
 
+import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientAdvisorVO;
 import com.xiaolanhe.ai.domain.agent.service.armory.factory.element.RagAnswerAdvisor;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

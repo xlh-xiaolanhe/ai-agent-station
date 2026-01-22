@@ -1,6 +1,6 @@
 package com.xiaolanhe.ai.domain.agent.model.entity;
 
-import com.xiaolanhe.ai.domain.agent.model.valobj.AiAgentEnumVO;
+import com.xiaolanhe.ai.domain.agent.model.valobj.enums.AiAgentEnumVO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

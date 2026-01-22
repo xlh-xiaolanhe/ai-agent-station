@@ -3,7 +3,7 @@ package com.xiaolanhe.ai.domain.agent.service.armory;
 import cn.bugstack.wrench.design.framework.tree.StrategyHandler;
 import com.alibaba.fastjson.JSON;
 import com.xiaolanhe.ai.domain.agent.model.entity.ArmoryCommandEntity;
-import com.xiaolanhe.ai.domain.agent.model.valobj.AiAgentEnumVO;
+import com.xiaolanhe.ai.domain.agent.model.valobj.enums.AiAgentEnumVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientSystemPromptVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientVO;
 import com.xiaolanhe.ai.domain.agent.service.armory.factory.DefaultArmoryStrategyFactory;
