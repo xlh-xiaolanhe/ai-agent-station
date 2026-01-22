@@ -58,7 +58,7 @@ public class AutoAgentTest {
         // 初始化 OpenAI API 配置
         OpenAiApi openAiApi = OpenAiApi.builder()
                 .baseUrl("https://api.deepseek.com")
-                .apiKey("sk-d05645d25d494b08bc4acc5a23f11308")
+                .apiKey("")
                 .completionsPath("/v1/chat/completions")
                 .embeddingsPath("/v1/embeddings")
                 .build();

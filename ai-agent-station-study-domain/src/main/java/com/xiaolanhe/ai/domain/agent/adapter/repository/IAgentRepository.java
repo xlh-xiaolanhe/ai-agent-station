@@ -1,5 +1,6 @@
 package com.xiaolanhe.ai.domain.agent.adapter.repository;
 
+import com.xiaolanhe.ai.domain.agent.model.valobj.AiAgentClientFlowConfigVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientAdvisorVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientApiVO;
 import com.xiaolanhe.ai.domain.agent.model.valobj.AiClientModelVO;
@@ -35,4 +36,5 @@ public interface IAgentRepository {
 
     List<AiClientModelVO> queryAiClientModelVOByModelIds(List<String> modelIdList);
 
+    Map<String, AiAgentClientFlowConfigVO> queryAiAgentClientFlowConfig(String aiAgentId);
 }
